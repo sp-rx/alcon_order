@@ -137,13 +137,13 @@ select:focus {
 .item-details {
     display: grid;
     grid-template-columns:
-        2fr
-        0.8fr
-        0.8fr
-        0.8fr
-        0.8fr
-        0.8fr
-        0.8fr;
+           1.2fr
+            1.2fr
+            0.5fr
+            0.5fr
+            0.5fr
+            0.5fr
+            0.5fr;
 
     gap: 10px;
     align-items: end;
@@ -292,11 +292,12 @@ button {
    TABLET
 ========================= */
 
-@media (max-width: 1050px) {
+@media (max-width: 1500px) {
 
     .item-details {
         grid-template-columns:
-            2fr
+           1.75fr
+            0.75fr
             0.5fr
             0.5fr
             0.5fr
@@ -309,7 +310,7 @@ button {
     }
 
     .container {
-        transform: scale(0.7);
+        transform: scale(0.9);
         transform-origin: top center;
     }
 
@@ -328,7 +329,7 @@ button {
 
     .container {
         padding: 20px;
-        transform: scale(0.8);
+        transform: scale(0.9);
         transform-origin: top center;
     }
 
@@ -624,17 +625,33 @@ function addItem() {
 
           
 
-            <input style="width:40%"
+            <input style="width:30%"
                 type="text"
                 class="reference-input"
                 placeholder="Reference"
             >
 
-            <input style="width:40%"
+            <input style="width:30%"
                 type="text"
                 class="remark-input"
                 placeholder="Further Remarks"
             >
+
+        <button style="width:7%; height:30px; margin-left:2%; font-size:8px"
+
+            class="copy-btn"
+            onclick="copyItem(this)"
+        >
+            Copy
+        </button>
+
+        <button style="width:7%; height:30px; font-size:8px"
+
+            class="remove-btn"
+            onclick="removeItem(${itemCounter})"
+        >
+            x
+        </button>
 
         </div>
 
@@ -662,6 +679,29 @@ function addItem() {
                 </select>
 
             </div>
+
+
+
+            <div class="item-field">
+
+                <select class="boxTrial">
+
+                    <option value="Box(s)">
+                        Box(s)
+                    </option>
+
+                    <option value="Pack Trial(s)">
+                        Pack Trial(s)
+                    </option>
+
+
+
+                </select>
+
+            </div>
+
+
+
 
 
             <!-- SPHERE -->
@@ -762,32 +802,6 @@ function addItem() {
                     min="1"
                     value="1"
                 >
-
-            </div>
-
-
-
-<!-- COPY + REMOVE -->
-
-<div class="item-field">
-
-    <div style="display:flex; gap:5px;">
-
-        <button
-            class="copy-btn"
-            onclick="copyItem(this)"
-        >
-            Copy
-        </button>
-
-        <button
-            class="remove-btn"
-            onclick="removeItem(${itemCounter})"
-        >
-            Remove
-        </button>
-
-    </div>
 
 </div>
 
@@ -1498,6 +1512,10 @@ function generateEmail() {
                 ".add-input"
             ).value;
 
+        const boxTrial =
+            row.querySelector(
+                ".boxTrial"
+            ).value;
 
         const quantity =
             row.querySelector(
@@ -1528,6 +1546,7 @@ function generateEmail() {
             astig,
             axis,
             add,
+	    boxTrial,
             quantity
 
         });
@@ -1633,8 +1652,7 @@ Kindly order the below items:-
 `
 Reference: ${item.reference || "-"}
 Remarks: ${item.remark || "-"}
-${item.product}  ,  RX : ${prescription}
-`;
+${item.product}  ,  RX : ${prescription} ${boxTrial}`;
 
         }
     );
