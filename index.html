@@ -684,14 +684,14 @@ function addItem() {
 
             <div class="item-field">
 
-                <select class="boxTrial">
+                <select class="box-trial">
 
-                    <option value="Box(s)">
-                        Box(s)
+                    <option value="Box">
+                        Box
                     </option>
 
-                    <option value="Pack Trial(s)">
-                        Pack Trial(s)
+                    <option value="Pack Trial">
+                        Pack Trial
                     </option>
 
 
@@ -1514,7 +1514,7 @@ function generateEmail() {
 
         const boxTrial =
             row.querySelector(
-                ".boxTrial"
+                ".box-trial"
             ).value;
 
         const quantity =
@@ -1614,7 +1614,7 @@ Kindly order the below items:-
             ) {
 
                 prescription =
-                    `${item.sphere || "-"}`;
+                    `${item.sphere || "0.00"}`;
 
             }
 
@@ -1626,9 +1626,9 @@ Kindly order the below items:-
             ) {
 
                 prescription =
-                    `${item.sphere || "-"} ` +
-                    `/ ${item.astig || "-"} ` +
-                    `x ${item.axis || "-"} ` +
+                    `${item.sphere || "0.00"} ` +
+                    `/ ${item.astig || " "} ` +
+                    `x ${item.axis || " "} ` +
                     `  .  Qty: ${item.quantity || "1"}`;
 
             }
@@ -1641,8 +1641,8 @@ Kindly order the below items:-
             ) {
 
                 prescription =
-                    `${item.sphere || "-"} ` +
-                    `/ Add: ${item.add || "-"} ` +
+                    `${item.sphere || "0.00"} ` +
+                    ` ${item.add || " "} ` +
                     `  .  Qty: ${item.quantity || "1"}`;
 
             }
@@ -1652,7 +1652,7 @@ Kindly order the below items:-
 `
 Reference: ${item.reference || "-"}
 Remarks: ${item.remark || "-"}
-${item.product}  ,  RX : ${prescription} ${boxTrial}`;
+${item.product}  ,  ${prescription} ${item.boxTrial}`;
 
         }
     );
