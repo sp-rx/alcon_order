@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alcon Contact Lens Order</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    background: #f4f4f4;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
+    font-size: 12px;
+}
+
+.container {
+    max-width: 95%;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+h1 {
+    margin: 0 0 30px;
+    text-align: center;
+    font-size: 12px;
+}
+
+h2 {
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 12px;
+    background: white;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #777;
+}
+
+
+/* =========================
+   FILTERS
+========================= */
+
+.filter-section {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 20px;
+    background: #fafafa;
+}
+
+.filter-title {
+    font-weight: bold;
+    margin-bottom: 14px;
+    font-size: 12px;
+}
+
+.filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filter-option {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    cursor: pointer;
+    user-select: none;
+    font-weight: normal;
+    font-size: 12px;
+}
+
+.filter-option input {
+    width: auto;
+    margin: 0;
+}
+
+
+/* =========================
+   ITEM ROW
+========================= */
+
+.item-row {
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    background: #fafafa;
+}
+
+
+/* REFERENCE */
+
+.reference-field {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.reference-field label {
+    font-size: 12px;
+}
+
+
+/* ITEM DETAILS */
+
+.item-details {
+    display: grid;
+    grid-template-columns:
+        2fr
+        0.8fr
+        0.8fr
+        0.8fr
+        0.8fr
+        0.8fr
+        0.8fr;
+
+    gap: 10px;
+    align-items: end;
+}
+
+.item-field label {
+    font-size: 12px;
+}
+
+
+/* HIDDEN PRESCRIPTION FIELDS */
+
+.item-field.hidden {
+    display: none;
+}
+
+
+/* REMOVE */
+
+.remove-btn {
+    width: 100%;
+    height: 40px;
+    border: none;
+    border-radius: 7px;
+    background: darkred;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+    font-size: 12px;
+}
+
+.remove-btn:hover {
+    opacity: 0.5;
+}
+
+.copy-btn {
+    width: 100%;
+    height: 40px;
+    border: none;
+    border-radius: 7px;
+    background: #555;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+    font-size: 12px;
+}
+
+.copy-btn:hover {
+    opacity: 0.5;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.add-btn {
+    width: 100%;
+    padding: 13px;
+    border: 1px dashed #999;
+    background: #d1d1d1;
+    border-radius: 8px;
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+.add-btn:hover {
+    background: #f5f5f5;
+}
+
+.generate-btn {
+    width: 100%;
+    padding: 16px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 8px;
+    background: #111;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.generate-btn:hover {
+    background: #333;
+}
+
+
+/* =========================
+   EMAIL
+========================= */
+
+#emailSection {
+    display: none;
+    margin-top: 35px;
+    border-top: 1px solid #ddd;
+    padding-top: 30px;
+}
+
+.email-box {
+    background: #f7f7f7;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.email-subject {
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 12px;
+}
+
+#emailPreview {
+    white-space: pre-wrap;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    font-size: 12px;
+}
+
+.email-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.email-buttons button {
+    flex: 1;
+    padding: 13px;
+    border-radius: 7px;
+    border: 1px solid #ccc;
+    background: white;
+    font-size: 12px;
+}
+
+.email-buttons button:hover {
+    background: #f1f1f1;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 850px) {
+
+    .item-details {
+        grid-template-columns:
+            2fr
+            1fr
+            1fr;
+    }
+
+    .item-details .item-field {
+        grid-column: auto;
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 550px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    .item-details {
+        grid-template-columns: 1fr;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Alcon Contact Lens Order</h1>
+
+
+    <!-- =========================
+         FILTERS
+    ========================== -->
+
+    <div style="display:none" class="filter-section">
+
+        <div class="filter-title">
+            Lens Type
+        </div>
+
+        <div class="filter-group">
+
+            <label class="filter-option">
+                <input
+                    type="checkbox"
+                    id="filterSphere"
+                    onchange="updateProducts()"
+                >
+                Sphere
+            </label>
+
+            <label class="filter-option">
+                <input
+                    type="checkbox"
+                    id="filterToric"
+                    onchange="updateProducts()"
+                >
+                Toric
+            </label>
+
+            <label class="filter-option">
+                <input
+                    type="checkbox"
+                    id="filterMultifocal"
+                    onchange="updateProducts()"
+                >
+                Multifocal
+            </label>
+
+            <label class="filter-option">
+                <input
+                    type="checkbox"
+                    id="filterDaily"
+                    onchange="updateProducts()"
+                >
+                Daily
+            </label>
+
+            <label class="filter-option">
+                <input
+                    type="checkbox"
+                    id="filterMonthly"
+                    onchange="updateProducts()"
+                >
+                Monthly
+            </label>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         ITEMS
+    ========================== -->
+
+    <h2>Order Items</h2>
+
+    <div id="itemsContainer"></div>
+
+    <button style="width:35%"
+        class="add-btn"
+        onclick="addItem()"
+    >
+        + Add Item
+    </button>
+
+
+    <!-- =========================
+         GENERATE EMAIL
+    ========================== -->
+
+    <button  style="width:35%; margin-left:3%"
+
+        class="generate-btn"
+        onclick="generateEmail()"
+    >
+        Generate Email
+    </button>
+
+
+    <!-- =========================
+         EMAIL PREVIEW
+    ========================== -->
+
+    <div id="emailSection">
+
+        <h2>Email Preview</h2>
+
+        <div class="email-box">
+
+            <div class="email-subject">
+                Subject:
+                <span id="emailSubject"></span>
+            </div>
+
+            <div id="emailPreview"></div>
+
+        </div>
+
+        <div class="email-buttons">
+
+            <button onclick="copyEmail()">
+                Copy Email
+            </button>
+
+            <button onclick="openEmail()">
+                Open Email
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   PRODUCT DATABASE
+========================================================= */
+const products = [
+
+    {
+        name: "AIR OPTIX COLOUR",
+        type: "sphere",
+        schedule: "monthly"
+    },
+
+    {
+        name: "AIR OPTIX HYDRAGLYDE",
+        type: "sphere",
+        schedule: "monthly"
+    },
+
+    {
+        name: "AIR OPTIX HYDRAGLYDE MULTIFOCAL",
+        type: "multifocal",
+        schedule: "monthly"
+    },
+
+    {
+        name: "AIR OPTIX HYDRAGLYDE TORIC",
+        type: "toric",
+        schedule: "monthly"
+    },
+
+    {
+        name: "AIR OPTIX NIGHT & DAY",
+        type: "sphere",
+        schedule: "monthly"
+    },
+
+    {
+        name: "DAILIES TOTAL 1",
+        type: "sphere",
+        schedule: "daily"
+    },
+
+    {
+        name: "DAILIES TOTAL 1 MULTIFOCAL",
+        type: "multifocal",
+        schedule: "daily"
+    },
+
+    {
+        name: "DAILIES TOTAL 1 TORIC",
+        type: "toric",
+        schedule: "daily"
+    },
+
+    {
+        name: "FRESHLOOK CC CIRCLE + COLOUR",
+        type: "sphere",
+        schedule: "monthly"
+    },
+
+    {
+        name: "FRESHLOOK ILLUMINATE",
+        type: "sphere",
+        schedule: "daily"
+    },
+
+    {
+        name: "FRESHLOOK ONE DAY",
+        type: "sphere",
+        schedule: "daily"
+    },
+
+    {
+        name: "PRECISION 1",
+        type: "sphere",
+        schedule: "daily"
+    },
+
+    {
+        name: "PRECISION 1 TORIC",
+        type: "toric",
+        schedule: "daily"
+    },
+
+    {
+        name: "TOTAL 30",
+        type: "sphere",
+        schedule: "monthly"
+    },
+
+    {
+        name: "TOTAL 30 MULTIFOCAL",
+        type: "multifocal",
+        schedule: "monthly"
+    },
+
+    {
+        name: "TOTAL 30 TORIC",
+        type: "toric",
+        schedule: "monthly"
+    }
+
+];
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+let itemCounter = 0;
+
+let generatedEmail = "";
+
+let generatedSubject = "";
+
+
+/* =========================================================
+   ADD FIRST ITEM
+========================================================= */
+
+addItem();
+
+
+/* =========================================================
+   ADD ITEM
+========================================================= */
+
+function addItem() {
+
+    itemCounter++;
+
+    const container =
+        document.getElementById("itemsContainer");
+
+    const row =
+        document.createElement("div");
+
+    row.className = "item-row";
+
+    row.id = "item-" + itemCounter;
+
+
+    row.innerHTML = `
+
+        <!-- REFERENCE -->
+
+        <div class="reference-field">
+
+          
+
+            <input style="width:40%"
+                type="text"
+                class="reference-input"
+                placeholder="Reference"
+            >
+
+            <input style="width:40%"
+                type="text"
+                class="remark-input"
+                placeholder="Further Remarks"
+            >
+
+        </div>
+
+
+        <!-- DETAILS -->
+
+        <div class="item-details">
+
+
+            <!-- ITEM -->
+
+            <div class="item-field">
+
+             
+
+                <select 
+                    class="product-select"
+                    onchange="updatePrescriptionFields(this)"
+                >
+
+                    <option value="">
+                        Select
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- SPHERE -->
+
+            <div class="item-field sphere-field">
+
+            
+
+                <input
+                    type="text"
+                    class="sphere-input"
+                    inputmode="decimal"
+                    list="sphereSuggestions"
+                    placeholder="Sph"
+                    autocomplete="off"
+                    onblur="snapSphere(this)"
+                >
+
+            </div>
+
+
+            <!-- ASTIG -->
+
+            <div class="item-field astig-field">
+
+            
+
+                <input
+                    type="text"
+                    class="astig-input"
+                    inputmode="decimal"
+                    list="astigSuggestions"
+                    placeholder="Cyl"
+                    autocomplete="off"
+                    onblur="snapAstig(this)"
+                >
+
+            </div>
+
+
+            <!-- AXIS -->
+
+            <div class="item-field axis-field">
+
+            
+
+                <input
+                    type="text"
+                    class="axis-input"
+                    inputmode="numeric"
+                    list="axisSuggestions"
+                    placeholder="Axis"
+                    autocomplete="off"
+                    onblur="snapAxis(this)"
+                >
+
+            </div>
+
+
+            <!-- ADD -->
+
+            <div class="item-field add-field">
+
+           
+
+                <select class="add-input">
+
+                    <option value="">
+                        Add
+                    </option>
+
+                    <option value="LOW">
+                        Low
+                    </option>
+
+                    <option value="MID">
+                        Mid
+                    </option>
+
+                    <option value="HIGH">
+                        High
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- QUANTITY -->
+
+            <div class="item-field">
+
+      
+
+                <input
+                    type="number"
+                    class="quantity-input"
+                    min="1"
+                    value="1"
+                >
+
+            </div>
+
+
+
+<!-- COPY + REMOVE -->
+
+<div class="item-field">
+
+    <div style="display:flex; gap:5px;">
+
+        <button
+            class="copy-btn"
+            onclick="copyItem(this)"
+        >
+            Copy
+        </button>
+
+        <button
+            class="remove-btn"
+            onclick="removeItem(${itemCounter})"
+        >
+            Remove
+        </button>
+
+    </div>
+
+</div>
+
+         </div>
+
+
+
+    `;
+
+
+    container.appendChild(row);
+
+
+    populateDropdown(
+        row.querySelector(".product-select")
+    );
+
+
+    updatePrescriptionFields(
+        row.querySelector(".product-select")
+    );
+}
+
+
+/* =========================================================
+   REMOVE ITEM
+========================================================= */
+
+function removeItem(id) {
+
+    const row =
+        document.getElementById("item-" + id);
+
+    if (row) {
+        row.remove();
+    }
+}
+
+/* =========================================================
+   COPY ITEM
+========================================================= */
+
+function copyItem(button) {
+
+    const originalRow =
+        button.closest(".item-row");
+
+    if (!originalRow) {
+        return;
+    }
+
+
+    /* CREATE COPY */
+
+    const newRow =
+        originalRow.cloneNode(true);
+
+
+    /* NEW ID */
+
+    itemCounter++;
+
+    newRow.id =
+        "item-" + itemCounter;
+
+
+    /* UPDATE REMOVE BUTTON */
+
+    const removeButton =
+        newRow.querySelector(".remove-btn");
+
+    removeButton.setAttribute(
+        "onclick",
+        `removeItem(${itemCounter})`
+    );
+
+
+    /* ADD COPY AFTER ORIGINAL */
+
+    originalRow.after(newRow);
+
+
+    /* RESTORE PRODUCT DROPDOWN */
+
+    const productSelect =
+        newRow.querySelector(".product-select");
+
+    const productValue =
+        originalRow.querySelector(".product-select").value;
+
+
+    populateDropdown(
+        productSelect,
+        productValue
+    );
+
+
+    /* RESTORE PRESCRIPTION VISIBILITY */
+
+    updatePrescriptionFields(
+        productSelect
+    );
+}
+
+/* =========================================================
+   UPDATE PRODUCT DROPDOWNS
+========================================================= */
+
+function updateProducts() {
+
+    document
+        .querySelectorAll(".product-select")
+        .forEach(select => {
+
+            const currentValue =
+                select.value;
+
+            populateDropdown(
+                select,
+                currentValue
+            );
+
+            updatePrescriptionFields(select);
+
+        });
+}
+
+
+/* =========================================================
+   POPULATE PRODUCT DROPDOWN
+========================================================= */
+
+function populateDropdown(
+    select,
+    currentValue = ""
+) {
+
+    const sphere =
+        document.getElementById(
+            "filterSphere"
+        ).checked;
+
+    const toric =
+        document.getElementById(
+            "filterToric"
+        ).checked;
+
+    const multifocal =
+        document.getElementById(
+            "filterMultifocal"
+        ).checked;
+
+    const daily =
+        document.getElementById(
+            "filterDaily"
+        ).checked;
+
+    const monthly =
+        document.getElementById(
+            "filterMonthly"
+        ).checked;
+
+
+    const noTypeFilter =
+        !sphere &&
+        !toric &&
+        !multifocal;
+
+    const noScheduleFilter =
+        !daily &&
+        !monthly;
+
+
+    const filteredProducts =
+        products.filter(product => {
+
+            const typeMatch =
+                noTypeFilter ||
+                (sphere &&
+                    product.type === "sphere") ||
+                (toric &&
+                    product.type === "toric") ||
+                (multifocal &&
+                    product.type === "multifocal");
+
+
+            const scheduleMatch =
+                noScheduleFilter ||
+                (daily &&
+                    product.schedule === "daily") ||
+                (monthly &&
+                    product.schedule === "monthly");
+
+
+            return (
+                typeMatch &&
+                scheduleMatch
+            );
+
+        });
+
+
+    select.innerHTML = `
+        <option value="">
+            Product        </option>
+    `;
+
+
+    filteredProducts.forEach(product => {
+
+        const option =
+            document.createElement("option");
+
+        option.value =
+            product.name;
+
+        option.textContent =
+            product.name;
+
+
+        if (
+            product.name === currentValue
+        ) {
+
+            option.selected = true;
+
+        }
+
+
+        select.appendChild(option);
+
+    });
+}
+
+
+/* =========================================================
+   UPDATE PRESCRIPTION FIELDS
+========================================================= */
+
+function updatePrescriptionFields(select) {
+
+    const row =
+        select.closest(".item-row");
+
+    if (!row) {
+        return;
+    }
+
+
+    const product =
+        products.find(
+            p => p.name === select.value
+        );
+
+
+    const sphereField =
+        row.querySelector(".sphere-field");
+
+    const astigField =
+        row.querySelector(".astig-field");
+
+    const axisField =
+        row.querySelector(".axis-field");
+
+    const addField =
+        row.querySelector(".add-field");
+
+
+    /* HIDE EVERYTHING FIRST */
+
+    sphereField.classList.add("hidden");
+    astigField.classList.add("hidden");
+    axisField.classList.add("hidden");
+    addField.classList.add("hidden");
+
+
+    if (!product) {
+        return;
+    }
+
+
+    /* =========================
+       SPHERE
+    ========================= */
+
+    if (product.type === "sphere") {
+
+        sphereField.classList.remove("hidden");
+
+    }
+
+
+    /* =========================
+       TORIC
+    ========================= */
+
+    else if (product.type === "toric") {
+
+        sphereField.classList.remove("hidden");
+        astigField.classList.remove("hidden");
+        axisField.classList.remove("hidden");
+
+    }
+
+
+    /* =========================
+       MULTIFOCAL
+    ========================= */
+
+    else if (product.type === "multifocal") {
+
+        sphereField.classList.remove("hidden");
+        addField.classList.remove("hidden");
+
+    }
+}
+
+
+/* =========================================================
+   SPHERE SNAP
+========================================================= */
+
+function snapSphere(input) {
+
+    let value =
+        parseFloat(input.value);
+
+
+    if (isNaN(value)) {
+
+        input.value = "";
+
+        return;
+
+    }
+
+
+    /* MAX +6.00 */
+
+    if (value > 6) {
+        value = 6;
+    }
+
+
+    /* MIN -12.00 */
+
+    if (value < -12) {
+        value = -12;
+    }
+
+
+    /* -6.00 TO +6.00 = 0.25 */
+
+    if (value >= -6) {
+
+        value =
+            Math.round(
+                value * 4
+            ) / 4;
+
+    }
+
+
+    /* BELOW -6.00 = 0.50 */
+
+    else {
+
+        value =
+            Math.round(
+                value * 2
+            ) / 2;
+
+    }
+
+
+    input.value =
+        formatPower(value);
+}
+
+
+/* =========================================================
+   ASTIG SNAP
+========================================================= */
+
+function snapAstig(input) {
+
+    let value =
+        parseFloat(input.value);
+
+
+    if (isNaN(value)) {
+
+        input.value = "";
+
+        return;
+
+    }
+
+
+    const allowed = [
+        -0.75,
+        -1.25,
+        -1.75,
+        -2.25
+    ];
+
+
+    value =
+        allowed.reduce(
+            (closest, current) => {
+
+                return Math.abs(
+                    current - value
+                ) <
+                Math.abs(
+                    closest - value
+                )
+                    ? current
+                    : closest;
+
+            }
+        );
+
+
+    input.value =
+        formatPower(value);
+}
+
+
+/* =========================================================
+   AXIS SNAP
+========================================================= */
+
+function snapAxis(input) {
+
+    let value =
+        parseFloat(input.value);
+
+
+    if (isNaN(value)) {
+
+        input.value = "";
+
+        return;
+
+    }
+
+
+    value =
+        Math.round(
+            value / 10
+        ) * 10;
+
+
+    if (value <= 0) {
+        value = 180;
+    }
+
+
+    if (value > 180) {
+        value = 180;
+    }
+
+
+    input.value =
+        value;
+}
+
+
+/* =========================================================
+   POWER FORMAT
+========================================================= */
+
+function formatPower(value) {
+
+    if (value === 0) {
+        return "0.00";
+    }
+
+
+    return (
+        value > 0
+            ? "+"
+            : ""
+    ) + value.toFixed(2);
+}
+
+
+/* =========================================================
+   AUTOCOMPLETE LISTS
+========================================================= */
+
+function createSuggestions() {
+
+    /* SPHERE */
+
+    const sphereList =
+        document.createElement(
+            "datalist"
+        );
+
+    sphereList.id =
+        "sphereSuggestions";
+
+
+    /* +6.00 TO -6.00 */
+
+    for (
+        let value = 6;
+        value >= -6;
+        value -= 0.25
+    ) {
+
+        const option =
+            document.createElement(
+                "option"
+            );
+
+        option.value =
+            formatPower(
+                Number(
+                    value.toFixed(2)
+                )
+            );
+
+        sphereList.appendChild(
+            option
+        );
+    }
+
+
+    /* -6.50 TO -12.00 */
+
+    for (
+        let value = -6.5;
+        value >= -12;
+        value -= 0.5
+    ) {
+
+        const option =
+            document.createElement(
+                "option"
+            );
+
+        option.value =
+            formatPower(
+                Number(
+                    value.toFixed(2)
+                )
+            );
+
+        sphereList.appendChild(
+            option
+        );
+    }
+
+
+    document.body.appendChild(
+        sphereList
+    );
+
+
+    /* ASTIG */
+
+    const astigList =
+        document.createElement(
+            "datalist"
+        );
+
+    astigList.id =
+        "astigSuggestions";
+
+
+    [
+        "-0.75",
+        "-1.25",
+        "-1.75",
+        "-2.25"
+    ].forEach(value => {
+
+        const option =
+            document.createElement(
+                "option"
+            );
+
+        option.value =
+            value;
+
+        astigList.appendChild(
+            option
+        );
+
+    });
+
+
+    document.body.appendChild(
+        astigList
+    );
+
+
+    /* AXIS */
+
+    const axisList =
+        document.createElement(
+            "datalist"
+        );
+
+    axisList.id =
+        "axisSuggestions";
+
+
+    for (
+        let value = 10;
+        value <= 180;
+        value += 10
+    ) {
+
+        const option =
+            document.createElement(
+                "option"
+            );
+
+        option.value =
+            value;
+
+        axisList.appendChild(
+            option
+        );
+
+    }
+
+
+    document.body.appendChild(
+        axisList
+    );
+}
+
+
+createSuggestions();
+
+
+/* =========================================================
+   GENERATE EMAIL
+========================================================= */
+
+function generateEmail() {
+
+    const rows =
+        document.querySelectorAll(
+            ".item-row"
+        );
+
+
+    if (rows.length === 0) {
+
+        alert(
+            "Please add at least one item."
+        );
+
+        return;
+
+    }
+
+
+    const items = [];
+
+
+    rows.forEach(row => {
+
+        const reference =
+            row.querySelector(
+                ".reference-input"
+            ).value.trim();
+
+        const remark =
+            row.querySelector(
+                ".remark-input"
+            ).value.trim();
+
+
+
+        const product =
+            row.querySelector(
+                ".product-select"
+            ).value;
+
+
+        const sphere =
+            row.querySelector(
+                ".sphere-input"
+            ).value.trim();
+
+
+        const astig =
+            row.querySelector(
+                ".astig-input"
+            ).value.trim();
+
+
+        const axis =
+            row.querySelector(
+                ".axis-input"
+            ).value.trim();
+
+
+        const add =
+            row.querySelector(
+                ".add-input"
+            ).value;
+
+
+        const quantity =
+            row.querySelector(
+                ".quantity-input"
+            ).value;
+
+
+        if (!product) {
+            return;
+        }
+
+
+        const productData =
+            products.find(
+                p => p.name === product
+            );
+
+
+        items.push({
+
+            reference,
+	    remark,
+            product,
+            type: productData
+                ? productData.type
+                : "",
+            sphere,
+            astig,
+            axis,
+            add,
+            quantity
+
+        });
+
+    });
+
+
+    if (items.length === 0) {
+
+        alert(
+            "Please select at least one product."
+        );
+
+        return;
+
+    }
+
+
+    const references =
+        [
+            ...new Set(
+                items
+                    .map(
+                        item =>
+                            item.reference
+                    )
+                    .filter(Boolean)
+            )
+        ];
+
+
+    if (references.length === 1) {
+
+        generatedSubject =
+            "Account Number: 100 590 472 / 104 145 932" +
+            references[0];
+
+    }
+
+    else {
+
+        generatedSubject =
+            "Account Number: 100 590 472 / 104 145 932";
+
+    }
+
+
+    generatedEmail =
+`Account Number: 100 590 472 / 104 145 932
+
+Kindly order the below items:-
+`;
+
+
+    items.forEach(
+        (item, index) => {
+
+            let prescription = "";
+
+
+            /* SPHERE */
+
+            if (
+                item.type === "sphere"
+            ) {
+
+                prescription =
+                    `${item.sphere || "-"}`;
+
+            }
+
+
+            /* TORIC */
+
+            else if (
+                item.type === "toric"
+            ) {
+
+                prescription =
+                    `${item.sphere || "-"} ` +
+                    `/ ${item.astig || "-"} ` +
+                    `x ${item.axis || "-"} ` +
+                    `  .  Qty: ${item.quantity || "1"}`;
+
+            }
+
+
+            /* MULTIFOCAL */
+
+            else if (
+                item.type === "multifocal"
+            ) {
+
+                prescription =
+                    `${item.sphere || "-"} ` +
+                    `/ Add: ${item.add || "-"} ` +
+                    `  .  Qty: ${item.quantity || "1"}`;
+
+            }
+
+
+            generatedEmail +=
+`
+Reference: ${item.reference || "-"}
+Remarks: ${item.remark || "-"}
+${item.product}  ,  RX : ${prescription}
+`;
+
+        }
+    );
+
+
+    generatedEmail +=
+`
+
+
+
+
+
+
+
+-------------------
+
+*Additional Info*
+DT1 / DT1T / DT1MF = DAILIES TOTAL 1 / TORIC / MULTIFOCAL
+P1 / P1T = PRECISION 1 / TORIC
+AOH / AOHT / AOHMF = AIR OPTIX / TORIC / MULTIFOCAL
+T30 = TOTAL 30
+
+Warmest Regards,
+Kiara Optometry Sdn Bhd
+1F-03A, Level 1, Sunway 163 Mall @ Mont Kiara,
+8, Jalan Kiara, Mont Kiara, 50480 Kuala Lumpur
+
+Whatsapp: 011-70199170
+Operation Hours: Monday to Sunday, 1100am to 830pm
+`;
+
+
+    document.getElementById(
+        "emailSubject"
+    ).textContent =
+        generatedSubject;
+
+
+    document.getElementById(
+        "emailPreview"
+    ).textContent =
+        generatedEmail;
+
+
+    document.getElementById(
+        "emailSection"
+    ).style.display =
+        "block";
+
+
+    document.getElementById(
+        "emailSection"
+    ).scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =========================================================
+   COPY EMAIL
+========================================================= */
+
+function copyEmail() {
+
+    const fullEmail =
+        generatedSubject +
+        "\n\n" +
+        generatedEmail;
+
+
+    navigator.clipboard
+        .writeText(fullEmail)
+        .then(() => {
+
+            alert(
+                "Email copied."
+            );
+
+        });
+
+}
+
+
+/* =========================================================
+   OPEN EMAIL
+========================================================= */
+
+function openEmail() {
+
+    const subject = encodeURIComponent(
+        generatedSubject
+    );
+
+    const body = encodeURIComponent(
+        generatedEmail
+    );
+
+    const to = encodeURIComponent(
+        "my.visioncare@alcon.com,jleechinj2@gmail.com"
+    );
+
+    window.open(
+        `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`,
+        "_blank"
+    );
+}
+
+</script>
+
+</body>
+</html>
